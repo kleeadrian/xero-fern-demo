@@ -1,0 +1,10 @@
+instances:
+  - url: xero-fern-demo.docs.buildwithfern.com
+
+title: Xero Fern Demo
+
+navigation:
+  - api: API Reference
+
+colors:
+  accent-primary: "#13B5EA"

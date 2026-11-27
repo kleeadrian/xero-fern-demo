@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Xero Fern Demo API
+  version: 1.0.0
+  description: Starter OpenAPI spec for the Fern demo. Replace with your real API definition.
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /contacts:
+    get:
+      operationId: listContacts
+      summary: List contacts
+      tags: [Contacts]
+      responses:
+        "200":
+          description: A list of contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contact"
+  /contacts/{contactId}:
+    get:
+      operationId: getContact
+      summary: Get a contact
+      tags: [Contacts]
+      parameters:
+        - name: contactId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+        "404":
+          description: Contact not found
+components:
+  schemas:
+    Contact:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []
